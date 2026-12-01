@@ -2,9 +2,9 @@
 
 As of 2026-11-28. Tier 5 (product registry: Honu/Revenant ecosystem). Tracker: GitHub AFixt/apg-playwright.
 Sources read: 1 open issue, 0 open PRs, `claude-memory/memory/backlog/github/AFixt__apg-playwright.md`,
-README, package.json scripts, local `origin/main`@ea3e9d2 (2026-09-10) and
-`origin/develop`@09fb17f (2026-11-18), not fetched.
-Not checked: apg-react's current `main` and `develop` heads; live GitHub state after the bundle.
+README, package.json scripts, `origin/main`@ea3e9d2 (2026-09-10) and `origin/develop`@f8d5e91
+(2026-11-29). Re-checked against origin on 2026-12-01: apg-react `main`@a988298 (2026-09-10),
+apg-react `develop`@afaf917 (2026-11-30), 35 commits ahead of `main`.
 
 ## Goal
 
@@ -12,7 +12,7 @@ The suite is green against apg-react `main`, and #67 is closed. No code change i
 
 ## Definition of Done
 
-- [ ] apg-react `main` carries AFixt/apg-react#250 (Decision 1).
+- [ ] apg-react `main` carries AFixt/apg-react#251, the fix for AFixt/apg-react#250 (Decision 1).
 - [ ] `npm run test:engines`, run against apg-react `main`, reports 0 failures.
 - [ ] #67 is closed with that run's counts in a comment.
 
@@ -22,10 +22,12 @@ Nothing outside this list is required for Done.
 
 - measured (#67, 2026-11-20): `specs/button.spec.js:216` fails on 3 engines against apg-react
   `main` (975 passed, 3 failed). Against apg-react `develop` it is 978 passed, 0 failed.
-- measured (#67): cause is apg-react#250. It is on apg-react `develop` only.
+- measured (#67, re-checked 2026-12-01): cause is apg-react#250, fixed by apg-react#251. That fix
+  is on apg-react `develop` only.
 - measured (memory 2026-11-22): `ci.yml` checks out apg-react `main` on purpose (commit 9d816d1).
-- Local branches `chore/dev-advisories-in-range` (has a remote) and three `[gone]` branches.
-  hypothesis: all are spent. Not deleted; that is Karl's call.
+- measured (2026-12-01): `develop` CI run 46329962488 at f8d5e91 fails only the Playwright step,
+  975 passed, 3 failed: the #67 spec. Origin has no branches besides `main`, `develop` and this
+  plan's branch.
 
 ## Finish first: existing work
 
@@ -35,9 +37,9 @@ No open PRs. WIP rule: at most 1 open PR.
 
 ### Milestone 1: verify after the apg-react release
 
-| Ref | Done when | Verify | Size | Depends on |
-|---|---|---|---|---|
-| #67 | 978 passed, 0 failed against apg-react `main`. | `npm run test:engines` with the apg-react `main` demos served | S | Decision 1 |
+| Ref | Done when                                      | Verify                                                        | Size | Depends on |
+| --- | ---------------------------------------------- | ------------------------------------------------------------- | ---- | ---------- |
+| #67 | 978 passed, 0 failed against apg-react `main`. | `npm run test:engines` with the apg-react `main` demos served | S    | Decision 1 |
 
 ## Close or defer (not in this plan)
 
@@ -61,11 +63,14 @@ None. #67 is the only item.
 
 ## Risks
 
-- measured (memory): a red GitHub check here is expected while the Actions budget is out. It is
-  not a work item. Mitigation: judge by the local `test:engines` run only.
+- measured (2026-12-01): GitHub Actions runs in this repo, and the `Lint & Playwright` check is red
+  on `develop` only because of #67. It is not a separate work item. Mitigation: confirm Done with a
+  local `test:engines` run against apg-react `main`.
 - hypothesis: the apg-react release carries other demo changes that break other specs.
   Mitigation: run the full `test:engines`, not only the button spec.
 
 ## Change log
 
 - 2026-11-28: Created from the backlog (1 issue, 0 PRs, no Jira).
+- 2026-12-01: Refs re-checked against origin; apg-react#251 named as the fix; branch and CI facts
+  corrected (PR review round 1).
